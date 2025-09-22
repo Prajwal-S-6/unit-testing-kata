@@ -232,7 +232,7 @@ public class MockitoShowcaseTest {
 	}
 
 	// reusable throughout project
-	public static ArgumentMatcher<ObjectWithoutEquals> hasXEqualTo(int x) {
+	public static ArgumentMatcher<ObjectWithoutEquals>  hasXEqualTo(int x) {
 		return obj -> obj.getX() == x;
 	}
 
@@ -273,6 +273,7 @@ public class MockitoShowcaseTest {
 		// back in tests
 		System.out.println(nowFromTestedCode);
 		assertThat(nowFromTestedCode.getYear()).isLessThan(2021);
+		assertThat(nowFromTestedCode).isEqualTo(fixed);
 		// Note: you CANNOT use this technique to mock System.currentTimeMillis() used internally by `new Date()`
 	}
 
