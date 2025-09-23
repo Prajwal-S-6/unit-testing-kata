@@ -61,7 +61,6 @@ class DiagnosticTest {
         ArgumentCaptor<String> argumentCaptor = ArgumentCaptor.forClass(String.class);
         verify(client).send(argumentCaptor.capture());
         assertThat(argumentCaptor.getValue()).isEqualTo(Client.DIAGNOSTIC_MESSAGE);
-        
 
         assertThat(diagnostic.getDiagnosticInfo()).isEqualTo("someString");
         verify(client, times(1)).receive();
