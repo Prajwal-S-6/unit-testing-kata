@@ -38,6 +38,7 @@ class DiagnosticTest {
     void shouldGetDiagnosticInfo() {
         when(client.getOnlineStatus()).thenReturn(true);
         when(client.getVersion()).thenReturn("6.6");
+        when(client.receive()).thenReturn("someString");
         LocalDateTime localDateTime = LocalDateTime.parse("2025-09-23T19:33:06");
         LocalDateTime currentDateTime;
 
