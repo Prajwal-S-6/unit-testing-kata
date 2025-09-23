@@ -37,8 +37,6 @@ class TripServiceTest {
    }
 
    @Test
-   void getTripsByUser() {
-      // TODO
    void shouldReturnEmptyListWhenUserFriendListIsEmpty() throws UserNotLoggedInException {
       User loggedUser = new User();
 
