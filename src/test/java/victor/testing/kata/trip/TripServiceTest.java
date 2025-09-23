@@ -19,6 +19,7 @@ import static org.mockito.Mockito.*;
 class TripServiceTest {
 
    @InjectMocks
+   private TripService tripService;
 
    @Mock
    private TripRepository tripRepository;
