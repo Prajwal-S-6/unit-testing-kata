@@ -2,6 +2,7 @@ package victor.testing.kata.diagnostic;
 
 
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 import static java.util.UUID.randomUUID;
 import static victor.testing.kata.diagnostic.ClientConfiguration.*;
@@ -20,12 +21,12 @@ public class Diagnostic {
 	public void checkTransmission(boolean force) {
 		client.disconnect(force);
 
-		if (! client.getOnlineStatus()) {
+		if (!client.getOnlineStatus()) {
 			throw new IllegalStateException("Unable to connect.");
 		}
 
 		ClientConfiguration config = new ClientConfiguration();
-		config.setSessionId(client.getVersion()/*.toUpperCase()*/ + "-" + randomUUID());
+		config.setSessionId(client.getVersion()/*.toUpperCase()*/ + "-" + UUID.randomUUID());
 		config.setSessionStart(LocalDateTime.now());
 		config.setAckMode(NORMAL);
 		client.configure(config);
