@@ -52,4 +52,19 @@ class TripServiceTest {
       assertThat(tripService.getTripsByUser(user, loggedUser)).isEmpty();
       verify(tripRepository, never()).findTripsByUser(any());
    }
+
+   @Test
+   void shouldGetTripListOfUserWhenLoggedInUserIsInFriendList() throws UserNotLoggedInException {
+
+      User loggedInUser = new User();
+      user.addFriend(loggedInUser);
+      when(tripRepository.findTripsByUser(user)).thenReturn(Arrays.asList(new Trip(), new Trip()));
+
+      List<Trip> tripList = tripService.getTripsByUser(user, loggedInUser);
+      assertThat(tripList.size()).isEqualTo(2);
+      verify(tripRepository, times(1)).findTripsByUser(user);
+   }
+
+
+
 }
