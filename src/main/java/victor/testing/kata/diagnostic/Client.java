@@ -16,14 +16,13 @@ public class Client {
 	}
 
 	public void connect(String telemetryServerConnectionString) {
-		if (telemetryServerConnectionString == null || "".equals(telemetryServerConnectionString)) {
+		if (telemetryServerConnectionString == null || telemetryServerConnectionString.isEmpty()) {
 			throw new IllegalArgumentException();
 		}
 
 		// simulate the operation on a real modem
-		boolean success = connectionEventsSimulator.nextInt(10) <= 8;
 
-		onlineStatus = success;
+        onlineStatus = connectionEventsSimulator.nextInt(10) <= 8;
 	}
 
 	public String getVersion() {
