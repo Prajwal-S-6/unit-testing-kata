@@ -39,5 +39,19 @@ class TripServiceTest {
    @Test
    void getTripsByUser() {
       // TODO
+   void shouldReturnEmptyListWhenUserFriendListIsEmpty() throws UserNotLoggedInException {
+      User loggedUser = new User();
+
+      assertThat(tripService.getTripsByUser(user, loggedUser)).isEmpty();
+      verify(tripRepository, never()).findTripsByUser(any());
+   }
+
+   @Test
+   void shouldReturnEmptyListWhenLoggedUserIsNotInUserFriendsList() throws UserNotLoggedInException {
+      user.addFriend(new User());
+      User loggedUser = new User();
+
+      assertThat(tripService.getTripsByUser(user, loggedUser)).isEmpty();
+      verify(tripRepository, never()).findTripsByUser(any());
    }
 }
