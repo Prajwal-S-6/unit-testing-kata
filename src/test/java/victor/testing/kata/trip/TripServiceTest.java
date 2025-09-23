@@ -15,7 +15,25 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
+@ExtendWith(MockitoExtension.class)
 class TripServiceTest {
+
+   @InjectMocks
+
+   @Mock
+   private TripRepository tripRepository;
+
+   User user;
+
+   @BeforeEach
+   public void setUp() {
+      user = new User();
+   }
+
+   @Test
+   void shouldThrowUserNotLoggedInExceptionWhenCalledCalledGetTripsByUserWithNullUser() {
+      assertThrows(UserNotLoggedInException.class, () -> tripService.getTripsByUser(user, null));
+   }
 
    @Test
    void getTripsByUser() {
